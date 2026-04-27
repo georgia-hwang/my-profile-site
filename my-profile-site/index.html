@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[이름] — Profile</title>
+  <meta name="description" content="[이름]의 개인 프로필 웹사이트" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#60a5fa',
+              purple: '#c4b5fd',
+              pink: '#f9a8d4',
+              green: '#6ee7b7',
+              rose: '#fb7185',
+            },
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            'float-slow': 'float 14s ease-in-out infinite',
+            'shimmer': 'shimmer 8s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+              '33%':      { transform: 'translate(30px, -20px) scale(1.05)' },
+              '66%':      { transform: 'translate(-20px, 20px) scale(0.95)' },
+            },
+            shimmer: {
+              '0%, 100%': { opacity: '0.7' },
+              '50%':      { opacity: '1' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-sans text-slate-800 dark:text-slate-100 antialiased">
+
+  <!-- ===== Iridescent 배경 ===== -->
+  <div class="iridescent-bg" aria-hidden="true">
+    <div class="blob blob-pink"></div>
+    <div class="blob blob-blue"></div>
+    <div class="blob blob-purple"></div>
+    <div class="blob blob-mint"></div>
+  </div>
+
+  <!-- ===== Header / Navbar (Glass) ===== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 pt-4">
+      <nav class="glass-nav flex items-center justify-between px-6 h-14 rounded-full">
+        <a href="#hero" class="text-base font-bold tracking-tight flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-brand-rose animate-shimmer"></span>
+          <span>[이름].dev</span>
+        </a>
+
+        <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <li><a href="#about" class="nav-link transition-colors">About</a></li>
+          <li><a href="#skills" class="nav-link transition-colors">Skills</a></li>
+          <li><a href="#projects" class="nav-link transition-colors">Projects</a></li>
+          <li><a href="#contact" class="nav-link transition-colors">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-1">
+          <button id="theme-toggle" aria-label="다크모드 전환"
+            class="p-2 rounded-full hover:bg-white/40 dark:hover:bg-white/10 transition-colors">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+          <button id="menu-toggle" aria-label="메뉴 열기"
+            class="md:hidden p-2 rounded-full hover:bg-white/40 dark:hover:bg-white/10 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- 모바일 드롭다운 -->
+    <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 transition-all duration-300 mx-4 mt-2">
+      <div class="glass-card rounded-3xl px-6 py-4">
+        <ul class="flex flex-col gap-3 text-sm font-medium">
+          <li><a href="#about" class="mobile-link block py-1">About</a></li>
+          <li><a href="#skills" class="mobile-link block py-1">Skills</a></li>
+          <li><a href="#projects" class="mobile-link block py-1">Projects</a></li>
+          <li><a href="#contact" class="mobile-link block py-1">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24">
+
+    <!-- ===== Hero ===== -->
+    <section id="hero" class="relative min-h-[calc(100vh-6rem)] flex items-center justify-center px-6">
+      <div class="max-w-3xl text-center reveal">
+        <div class="inline-flex items-center gap-2 glass-pill px-4 py-1.5 mb-8 text-xs font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-rose animate-shimmer"></span>
+          <span class="text-slate-600 dark:text-slate-300">Available for new projects</span>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6">
+          안녕하세요, <br />
+          <span class="gradient-text">[이름]</span>
+          입니다
+        </h1>
+        <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-10 max-w-xl mx-auto">
+          [직업/역할] · [한 줄 태그라인]
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="#projects" class="glass-btn glass-btn-primary">
+            프로젝트 보기
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+          <a href="#contact" class="glass-btn">
+            연락하기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-10 reveal">
+          <div class="section-label">
+            <span class="dot bg-brand-pink"></span>
+            <span>About</span>
+          </div>
+          <h2 class="section-title mt-3">소개</h2>
+        </div>
+
+        <div class="glass-card rounded-3xl p-8 md:p-10 reveal">
+          <div class="grid md:grid-cols-3 gap-8 items-center">
+            <div>
+              <div class="w-40 h-40 mx-auto rounded-3xl p-[2px] bg-gradient-to-br from-brand-pink via-brand-purple to-brand-blue">
+                <div class="w-full h-full rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl flex items-center justify-center text-5xl font-bold gradient-text">
+                  [N]
+                </div>
+              </div>
+            </div>
+            <div class="md:col-span-2">
+              <p class="text-lg leading-relaxed text-slate-700 dark:text-slate-200 mb-4">
+                [자기소개 첫 번째 줄 — 본인이 어떤 개발자인지, 어떤 걸 좋아하는지 2~3줄로 소개해보세요.]
+              </p>
+              <p class="text-lg leading-relaxed text-slate-700 dark:text-slate-200">
+                [자기소개 두 번째 줄 — 관심 분야나 현재 배우고 있는 것 등을 적어도 좋아요.]
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-10 reveal">
+          <div class="section-label">
+            <span class="dot bg-brand-blue"></span>
+            <span>Skills</span>
+          </div>
+          <h2 class="section-title mt-3">기술 스택</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Frontend -->
+          <div class="glass-card rounded-3xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="icon-chip bg-brand-blue/20 text-blue-600 dark:text-brand-blue">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+              </div>
+              <h3 class="text-base font-semibold">Frontend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="chip chip-blue">HTML</span>
+              <span class="chip chip-blue">CSS</span>
+              <span class="chip chip-blue">JavaScript</span>
+              <span class="chip chip-blue">[추가]</span>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="glass-card rounded-3xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="icon-chip bg-brand-purple/30 text-purple-600 dark:text-brand-purple">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
+              </div>
+              <h3 class="text-base font-semibold">Tools</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="chip chip-purple">Git</span>
+              <span class="chip chip-purple">VS Code</span>
+              <span class="chip chip-purple">Figma</span>
+              <span class="chip chip-purple">[추가]</span>
+            </div>
+          </div>
+
+          <!-- Etc -->
+          <div class="glass-card rounded-3xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="icon-chip bg-brand-green/30 text-emerald-600 dark:text-brand-green">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+              </div>
+              <h3 class="text-base font-semibold">Etc</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="chip chip-green">Tailwind</span>
+              <span class="chip chip-green">Responsive</span>
+              <span class="chip chip-green">[추가]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10 reveal">
+          <div class="section-label">
+            <span class="dot bg-brand-rose"></span>
+            <span>Projects</span>
+          </div>
+          <h2 class="section-title mt-3">프로젝트</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400">지금까지 작업한 프로젝트들입니다.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Project 1 -->
+          <article class="project-card glass-card rounded-3xl overflow-hidden reveal">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #a5b4fc 0%, #f9a8d4 100%);">
+              <span class="thumb-number">01</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-2 text-xs text-slate-500 dark:text-slate-400">
+                <span class="dot bg-brand-blue"></span>
+                <span>Web</span>
+              </div>
+              <h3 class="text-lg font-semibold mb-2">[프로젝트 1 제목]</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                [프로젝트에 대한 2~3줄 설명. 어떤 문제를 해결했고 어떤 기술을 썼는지.]
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="chip chip-blue text-[11px]">HTML</span>
+                <span class="chip chip-purple text-[11px]">CSS</span>
+                <span class="chip chip-green text-[11px]">JS</span>
+              </div>
+              <div class="flex gap-4 text-sm pt-4 border-t border-white/40 dark:border-white/10">
+                <a href="#" class="project-link">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+                  GitHub
+                </a>
+                <a href="#" class="project-link">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card glass-card rounded-3xl overflow-hidden reveal">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #c4b5fd 0%, #6ee7b7 100%);">
+              <span class="thumb-number">02</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-2 text-xs text-slate-500 dark:text-slate-400">
+                <span class="dot bg-brand-purple"></span>
+                <span>App</span>
+              </div>
+              <h3 class="text-lg font-semibold mb-2">[프로젝트 2 제목]</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                [프로젝트에 대한 2~3줄 설명.]
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="chip chip-blue text-[11px]">React</span>
+                <span class="chip chip-purple text-[11px]">Tailwind</span>
+                <span class="chip chip-green text-[11px]">API</span>
+              </div>
+              <div class="flex gap-4 text-sm pt-4 border-t border-white/40 dark:border-white/10">
+                <a href="#" class="project-link">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+                  GitHub
+                </a>
+                <a href="#" class="project-link">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  Demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card glass-card rounded-3xl overflow-hidden reveal">
+            <div class="project-thumb" style="background: linear-gradient(135deg, #6ee7b7 0%, #93c5fd 100%);">
+              <span class="thumb-number">03</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-2 text-xs text-slate-500 dark:text-slate-400">
+                <span class="dot bg-brand-green"></span>
+                <span>Library</span>
+              </div>
+              <h3 class="text-lg font-semibold mb-2">[프로젝트 3 제목]</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                [프로젝트에 대한 2~3줄 설명.]
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="chip chip-blue text-[11px]">TypeScript</span>
+                <span class="chip chip-purple text-[11px]">Next.js</span>
+                <span class="chip chip-green text-[11px]">Node</span>
+              </div>
+              <div class="flex gap-4 text-sm pt-4 border-t border-white/40 dark:border-white/10">
+                <a href="#" class="project-link">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+                  GitHub
+                </a>
+                <a href="#" class="project-link">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  Demo
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="py-24 px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="glass-card rounded-3xl p-10 md:p-14 text-center reveal">
+          <div class="section-label justify-center">
+            <span class="dot bg-brand-green"></span>
+            <span>Contact</span>
+          </div>
+          <h2 class="section-title mt-3">연락하기</h2>
+          <p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
+            함께 일하거나 이야기 나누고 싶으시다면 언제든 연락주세요
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-3 mt-8">
+            <a href="mailto:[이메일]" class="contact-btn">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              Email
+            </a>
+            <a href="[GitHub URL]" target="_blank" rel="noopener" class="contact-btn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+              GitHub
+            </a>
+            <a href="[LinkedIn URL]" target="_blank" rel="noopener" class="contact-btn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>© 2026 [이름]. All rights reserved.</p>
+      <div class="flex items-center gap-1.5">
+        <span>Built with</span>
+        <span class="dot bg-brand-blue"></span><span>HTML</span>
+        <span class="dot bg-brand-purple ml-1"></span><span>Tailwind</span>
+        <span class="dot bg-brand-green ml-1"></span><span>JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
