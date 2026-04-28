@@ -15,3 +15,4 @@ keep-coding-instructions: true
 - 어려운 프로그래밍 용어는 쉽게 풀어서 설명하세요.
 - 비유를 많이 사용하여 이해하기 쉽게 설명하세요.
 - HTML 구조를 먼저 설명한 후 JacaScript 로직을 설명하세요.
+- 안녕하세요.
